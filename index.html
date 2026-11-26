@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <meta name="description" content="Révise t'aide à organiser tes révisions, suivre tes progrès et mémoriser avec des flashcards." />
+  <title>Révise — Ton espace de révision</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="#dashboard" aria-label="Révise, accueil"><span class="brand-mark">r.</span><span>révise<span class="brand-dot">.</span></span></a>
+      <div class="nav-label">Espace étudiant</div>
+      <nav class="nav-list" aria-label="Espace étudiant">
+        <button class="nav-item active" data-route="dashboard" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5v-7h-5v7h-5a1 1 0 0 1-1-1z" /></svg><span>Accueil</span></button>
+        <button class="nav-item" data-route="courses"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg><span>Mes cours</span><span class="nav-count" id="course-count">0</span></button>
+        <button class="nav-item" data-route="planning"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h3M8 17h2"/></svg><span>Mon planning</span></button>
+        <button class="nav-item" data-route="tutor"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4.5 2v-5A7.5 7.5 0 1 1 20.5 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Professeur IA</span><span class="nav-badge">Gemini</span></button>
+      </nav>
+      <div class="nav-label nav-secondary-label">Outils d’étude</div>
+      <nav class="nav-list secondary-nav" aria-label="Outils d’étude">
+        <button class="nav-item" data-route="subjects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M8 7h8M8 10h8M8 13h5"/></svg><span>Mes matières</span><span class="nav-count" id="subject-count">0</span></button>
+        <button class="nav-item" data-route="exams"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 15l2 2 5-5"/></svg><span>Mes examens</span><span class="nav-count" id="exam-count">0</span></button>
+        <button class="nav-item" data-route="flashcards"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="15" height="12" rx="2"/><path d="M8 8h8M8 11h5M3 8v12a1 1 0 0 0 1 1h13"/></svg><span>Flashcards</span><span class="nav-count" id="card-count">0</span></button>
+        <button class="nav-item" data-route="progress"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 16V11m5 5V5m5 11V8"/><path d="m5 8 5-3 4 3 5-5"/></svg><span>Mon activité</span></button>
+      </nav>
+      <div class="nav-label nav-secondary-label">Compte</div>
+      <nav class="nav-list" aria-label="Compte"><button class="nav-item" data-route="profile"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span>Mon profil</span></button></nav>
+      <div class="sidebar-bottom">
+        <div class="streak-box" id="streak-box"></div>
+        <button class="profile-button" id="profile-open" data-route="profile"><span class="avatar" id="profile-avatar">É</span><span class="profile-copy"><strong id="profile-name-side">Étudiant</strong><small id="profile-level-side">Mon compte</small></span><span class="profile-more">↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="breadcrumb">Mon espace <span>/</span> <strong id="breadcrumb-title">Vue d’ensemble</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="search-open" aria-label="Rechercher" title="Rechercher (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
+          <button class="icon-button theme-toggle" id="theme-toggle" data-action="theme-toggle" aria-label="Activer le mode sombre" title="Activer le mode sombre" aria-pressed="false"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+          <button class="icon-button notification-button" id="notifications-open" aria-label="Notifications" title="Mes échéances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot" id="notification-dot" hidden></span></button>
+          <button class="top-avatar" id="profile-open-top" data-route="profile" aria-label="Ouvrir mon profil">É</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard" aria-labelledby="dashboard-title">
+        <section class="dashboard-hero" id="dashboard-hero" aria-labelledby="dashboard-title">
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="hero-live-dot" aria-hidden="true"></span><span class="eyebrow" id="today-label"></span><span class="hero-kicker-divider" aria-hidden="true">/</span><span class="hero-kicker-label">ESPACE D’ÉTUDE</span></div>
+            <h1 id="dashboard-title">Bonjour 👋</h1>
+            <p class="hero-lede">Apprends moins en surface.<br class="desktop-break" /> Ancre plus durablement l’essentiel.</p>
+            <div class="hero-actions">
+              <button class="primary-button hero-primary" data-action="new-course"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>Ajouter un cours</span><span class="hero-button-arrow" aria-hidden="true">↗</span></button>
+              <button class="hero-secondary" data-route="flashcards"><span class="hero-secondary-mark" aria-hidden="true">↗</span><span>Revoir mes flashcards</span></button>
+            </div>
+            <div class="hero-note">
+              <span class="hero-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg></span>
+              <span class="hero-note-copy"><strong>Apprentissage actif</strong><small>Une question à la fois, un progrès durable.</small></span>
+              <span class="hero-note-rule" aria-hidden="true"></span>
+              <span class="hero-note-caption"><small>TON ESPACE</small><strong>À ton rythme</strong></span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-visual-halo"></div>
+            <div class="hero-orbit hero-orbit-one"><span></span></div>
+            <div class="hero-orbit hero-orbit-two"><span></span></div>
+            <div class="hero-orbit hero-orbit-three"></div>
+            <div class="hero-nucleus"><span class="hero-nucleus-core">r.</span><span class="hero-nucleus-glint"></span></div>
+            <div class="hero-card-stack">
+              <article class="hero-card hero-card-back"><span class="hero-card-back-mark">R.</span><span class="hero-card-back-line"></span><span class="hero-card-back-chip">STUDY · 03</span></article>
+              <article class="hero-card hero-card-middle"><span class="hero-card-middle-mark">01</span><span class="hero-card-middle-line"></span><span class="hero-card-middle-chip">MÉMOIRE</span></article>
+              <article class="hero-card hero-card-front">
+                <div class="hero-card-top"><span class="hero-card-status"></span><span>FLASHCARD · 014</span><span class="hero-card-menu">···</span></div>
+                <div class="hero-card-subject"><span></span>BIOLOGIE CELLULAIRE</div>
+                <p class="hero-card-question">Quelle est la fonction des mitochondries&nbsp;?</p>
+                <div class="hero-card-lines"><i></i><i></i><i></i></div>
+                <div class="hero-card-bottom"><span>RAPPEL ACTIF</span><span class="hero-card-bottom-mark">↗</span></div>
+              </article>
+            </div>
+            <div class="hero-float-label"><span class="hero-float-icon">✦</span><span>RÉPÉTITION ESPACÉE</span></div>
+            <div class="hero-float-caption"><span class="hero-caption-dot"></span><span>Une mémoire durable</span></div>
+            <div class="hero-scene-caption"><span>01</span><span>CONNAISSANCE · EN MOUVEMENT</span></div>
+          </div>
+        </section>
+        <div class="overview-grid" id="overview-grid"></div>
+        <div class="dashboard-grid">
+          <section class="panel task-panel">
+            <div class="panel-heading"><div><h2>À faire aujourd’hui</h2><p id="today-task-caption"></p></div><button class="quiet-button" data-route="planning">Voir le planning <span>→</span></button></div>
+            <div id="today-tasks" class="task-list"></div>
+          </section>
+          <div class="right-column">
+            <section class="panel week-panel"><div class="panel-heading"><h2>Cette semaine</h2><button class="quiet-button" data-route="planning">Tout voir</button></div><div class="week-strip" id="week-strip"></div><p class="week-caption" id="week-caption"></p></section>
+            <section class="tip-panel"><div class="tip-icon">✦</div><p class="eyebrow">À essayer</p><h2>La méthode Pomodoro</h2><p>Concentre-toi pendant 25 minutes, puis prends une courte pause. Lance une session depuis le compteur en haut.</p></section>
+          </div>
+        </div>
+        <div class="dashboard-lower-grid">
+          <section class="panel"><div class="panel-heading"><div><h2>Récemment étudiés</h2><p>Retrouve rapidement tes derniers cours</p></div><button class="quiet-button" data-route="courses">Tous mes cours →</button></div><div class="recent-course-list" id="recent-courses"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Prochaines révisions</h2><p>Les prochaines étapes de ton apprentissage</p></div><button class="quiet-button" data-route="planning">Planning →</button></div><div class="upcoming-list" id="upcoming-revisions"></div></section>
+        </div>
+      </section>
+
+      <section class="view" id="view-courses" aria-labelledby="courses-title">
+        <div class="page-heading"><div><div class="eyebrow">Ta bibliothèque d’apprentissage</div><h1 id="courses-title">Mes cours</h1><p class="subheading">Centralise tes notes et les documents que tu étudies.</p></div><button class="primary-button" data-action="new-course">＋ Ajouter un cours</button></div>
+        <div class="course-stats" id="course-stats"></div>
+        <div class="course-toolbar"><label class="course-search"><span>⌕</span><input id="course-search" type="search" placeholder="Rechercher un cours ou une matière…" aria-label="Rechercher un cours" /></label><select id="course-subject-filter" class="small-select" aria-label="Filtrer par matière"><option value="all">Toutes les matières</option></select></div>
+        <div class="course-grid" id="course-grid"></div>
+      </section>
+
+      <section class="view" id="view-planning" aria-labelledby="planning-title">
+        <div class="page-heading"><div><div class="eyebrow">Garde le cap</div><h1 id="planning-title">Mon planning</h1><p class="subheading">Organise tes sessions et avance sereinement.</p></div><button class="primary-button" data-action="new-task">＋ Nouvelle tâche</button></div>
+        <section class="panel daily-schedule"><div class="daily-schedule-header"><div><div class="eyebrow">Ta journée</div><h2 id="selected-day-label">Aujourd’hui</h2></div><div class="daily-schedule-controls"><button class="round-button" data-action="day-prev" aria-label="Jour précédent">←</button><input type="date" id="selected-date" aria-label="Choisir la date du planning" /><button class="round-button" data-action="day-next" aria-label="Jour suivant">→</button><button class="today-button" data-action="day-today">Aujourd’hui</button></div></div><div class="daily-timeline" id="daily-timeline"></div></section>
+        <section class="panel planning-panel"><div class="planner-toolbar"><div class="week-navigation"><button class="round-button" data-action="week-prev" aria-label="Semaine précédente">←</button><strong id="week-label"></strong><button class="round-button" data-action="week-next" aria-label="Semaine suivante">→</button><button class="today-button" data-action="week-today">Aujourd’hui</button></div><span class="planner-hint">Sélectionne un jour pour y ajouter une tâche</span></div><div class="planner-grid" id="planner-grid"></div></section>
+        <section class="panel upcoming-panel"><div class="panel-heading"><div><h2>Prochaines tâches</h2><p>Les révisions qui arrivent</p></div><select class="small-select" id="task-filter" aria-label="Filtrer les tâches"><option value="all">Toutes</option><option value="todo">À faire</option><option value="done">Terminées</option></select></div><div class="task-list" id="all-tasks"></div></section>
+      </section>
+
+      <section class="view" id="view-exams" aria-labelledby="exams-title">
+        <div class="page-heading"><div><div class="eyebrow">Prépare-toi sans bachoter</div><h1 id="exams-title">Mes examens</h1><p class="subheading">Transforme tes échéances et tes chapitres en un plan de révision concret.</p></div><button class="primary-button" data-action="new-exam">＋ Ajouter un examen</button></div>
+        <div class="exam-intro panel"><span class="exam-intro-icon">✦</span><div><strong>Un plan qui s’adapte à ton temps</strong><p>Chaque chapitre est réparti en séances d’apprentissage et rappels espacés. Tu peux réorganiser les séances restantes à tout moment.</p></div></div>
+        <div class="exam-grid" id="exam-grid"></div>
+      </section>
+
+      <section class="view" id="view-tutor" aria-labelledby="tutor-title">
+        <div class="page-heading"><div><div class="eyebrow">Ton espace de réflexion</div><h1 id="tutor-title">Mon professeur IA</h1><p class="subheading">Pose une question, comprends tes cours et prépare tes examens avec ton propre contexte de révision.</p></div><span class="prototype-pill">Gemini · offre gratuite</span></div>
+        <section class="tutor-shell panel"><div class="tutor-topline"><div class="tutor-avatar">✳</div><div><strong>Professeur Révise</strong><span class="tutor-status offline" id="tutor-status" role="status"><i></i><span>Vérification de Gemini…</span></span></div><button class="quiet-button" data-action="clear-chat">Nouvelle conversation</button></div><div class="tutor-messages" id="tutor-messages" aria-live="polite"></div><div class="suggestion-wrap"><span>Essaie une question</span><div class="suggestion-list"><button data-action="tutor-suggestion" data-prompt="Aide-moi à organiser ma séance de révision d’aujourd’hui.">Organiser ma séance</button><button data-action="tutor-suggestion" data-prompt="Comment mémoriser les notions importantes de mon cours ?">Mieux mémoriser</button><button data-action="tutor-suggestion" data-prompt="Aide-moi à comprendre une notion difficile étape par étape.">Comprendre une notion</button></div></div><div class="tutor-context-panel"><div class="tutor-context-field"><label for="tutor-course-context">Contexte pédagogique</label><select id="tutor-course-context"><option value="all">Tout mon espace · cours, examens, cartes et planning</option></select><small id="tutor-file-note">Tout le contexte est envoyé, sans PDF.</small></div><label class="tutor-consent"><input id="tutor-ai-consent" type="checkbox" required><span><strong>J’accepte l’envoi à Google Gemini.</strong> Ma question, l’historique et le contexte pédagogique (cours, examens, flashcards et planning) seront transmis pour produire la réponse. Si je choisis un cours précis, son PDF de moins de 5 Mo sera joint. L’offre gratuite peut utiliser les prompts et réponses pour améliorer les produits Google ; je n’inclus aucune donnée personnelle ou sensible.</span></label></div><form class="tutor-composer" id="tutor-form"><textarea id="tutor-input" rows="1" maxlength="3000" placeholder="Écris ta question…" aria-label="Ton message au professeur" required></textarea><button class="primary-button" type="submit" aria-label="Envoyer le message">Envoyer <span>↑</span></button></form><p class="tutor-disclaimer" id="tutor-disclaimer">Pour activer le professeur, configure une clé Gemini gratuite dans .env puis redémarre le serveur.</p></section>
+      </section>
+
+      <section class="view" id="view-profile" aria-labelledby="profile-page-title">
+        <div class="page-heading"><div><div class="eyebrow">Personnalise ton espace</div><h1 id="profile-page-title">Mon profil</h1><p class="subheading">Aide Révise à mieux correspondre à ta réalité étudiante.</p></div></div>
+        <div class="profile-layout"><section class="panel profile-summary-card"><div class="profile-large-avatar" id="profile-large-avatar">A</div><h2 id="profile-page-name">Étudiant</h2><p id="profile-page-meta">Ton parcours étudiant</p><div class="profile-goal-box"><span>Objectif actuel</span><strong id="profile-page-goal">Définis ton objectif</strong></div><p class="profile-local-note">Tes informations sont conservées localement sur cet appareil.</p></section><form class="panel profile-form" id="profile-form"><div class="panel-heading"><div><h2>Informations académiques</h2><p>Tu peux les modifier à tout moment.</p></div></div><div class="profile-fields"><div class="field"><label for="profile-name-field">Nom complet</label><input id="profile-name-field" name="profileName" maxlength="50" required /></div><div class="field"><label for="profile-level-field">Niveau d’études</label><input id="profile-level-field" name="profileLevel" maxlength="50" placeholder="Ex. Licence 1" /></div><div class="field"><label for="profile-program-field">Filière</label><input id="profile-program-field" name="program" maxlength="100" placeholder="Ex. Sciences économiques" /></div><div class="field"><label for="profile-school-field">Établissement</label><input id="profile-school-field" name="institution" maxlength="120" placeholder="Université ou école" /></div><div class="field profile-goal-field"><label for="profile-goal-field">Objectif académique</label><textarea id="profile-goal-field" name="academicGoal" rows="3" maxlength="240" placeholder="Ex. Préparer mes partiels avec régularité"></textarea></div></div><button class="primary-button" type="submit">Enregistrer mon profil</button></form></div>
+      </section>
+
+      <section class="view" id="view-subjects" aria-labelledby="subjects-title">
+        <div class="page-heading"><div><div class="eyebrow">Tout au même endroit</div><h1 id="subjects-title">Mes matières</h1><p class="subheading">Suis tes révisions et retrouve tes prochaines tâches.</p></div><button class="primary-button" data-action="new-subject">＋ Ajouter une matière</button></div>
+        <div class="subject-toolbar"><div class="filter-row" id="subject-filters"><button class="filter-pill active" data-subject-filter="all">Toutes</button><button class="filter-pill" data-subject-filter="active">Avec des tâches</button><button class="filter-pill" data-subject-filter="empty">À commencer</button></div><span class="muted" id="subjects-summary"></span></div>
+        <div class="subject-grid" id="subject-grid"></div>
+      </section>
+
+      <section class="view" id="view-flashcards" aria-labelledby="flashcards-title">
+        <div class="page-heading"><div><div class="eyebrow">Mémorise durablement</div><h1 id="flashcards-title">Mes flashcards</h1><p class="subheading">Rappelle-toi activement les notions, une carte à la fois.</p></div><div class="button-group"><button class="secondary-button" data-action="new-deck">＋ Paquet</button><button class="primary-button" data-action="new-card">＋ Carte</button></div></div>
+        <div class="flash-layout">
+          <section class="panel flash-main"><div class="flash-toolbar"><label class="select-label" for="deck-select">Paquet</label><select class="small-select deck-select" id="deck-select"></select><div class="flash-filters" id="flash-filters"><button class="flash-filter active" data-card-filter="due">À réviser</button><button class="flash-filter" data-card-filter="all">Toutes</button><button class="flash-filter" data-card-filter="scheduled">Planifiées</button></div></div>
+            <div class="flash-progress-row"><span id="flash-deck-name">Choisis un paquet</span><span id="flash-position">0 / 0</span></div><div class="flash-progress"><div id="flash-progress-fill"></div></div>
+            <button class="flashcard" id="flashcard" aria-label="Retourner la carte"><span class="flash-label" id="flash-label">Question</span><span class="flash-content" id="flash-content">Ajoute une carte pour commencer</span><span class="flash-hint" id="flash-hint">Clique pour afficher la réponse</span></button>
+            <p class="review-due-note" id="review-due-note"></p>
+            <div class="flash-controls"><button class="round-button" data-action="card-prev" aria-label="Carte précédente">←</button><button class="rating-button rating-again" data-action="card-rate" data-rating="Again">Encore</button><button class="rating-button rating-hard" data-action="card-rate" data-rating="Hard">Difficile</button><button class="rating-button rating-good" data-action="card-rate" data-rating="Good">Bien</button><button class="rating-button rating-easy" data-action="card-rate" data-rating="Easy">Facile</button><button class="round-button" data-action="card-next" aria-label="Carte suivante">→</button></div>
+            <div class="card-management"><button class="quiet-button" data-action="edit-current-card">Modifier cette carte</button><button class="quiet-button" data-action="delete-current-card">Supprimer</button></div>
+          </section>
+          <aside class="panel deck-panel"><div class="panel-heading"><div><h2>Mes paquets</h2><p id="deck-summary"></p></div><button class="icon-button small" data-action="new-deck" aria-label="Ajouter un paquet">＋</button></div><div id="deck-list" class="deck-list"></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-progress" aria-labelledby="progress-title">
+        <div class="page-heading"><div><div class="eyebrow">Tes habitudes d’étude</div><h1 id="progress-title">Mon activité</h1><p class="subheading">Comprends ton rythme et vois les petits progrès s’accumuler.</p></div><span class="progress-streak-pill" id="progress-streak"></span></div>
+        <section class="panel progress-range-panel" aria-label="Période du bilan"><span>Afficher les</span><div role="group" aria-label="Choisir la période"><button class="progress-range active" data-progress-range="7" aria-pressed="true">7 jours</button><button class="progress-range" data-progress-range="30" aria-pressed="false">30 jours</button></div></section>
+        <div class="progress-stats" id="progress-stats"></div>
+        <div class="progress-grid">
+          <section class="panel progress-chart-panel"><div class="panel-heading"><div><h2>Temps de concentration</h2><p id="progress-chart-caption"></p></div><span class="progress-chart-key"><i></i> Minutes</span></div><div class="activity-chart" id="progress-chart"></div></section>
+          <section class="panel progress-subject-panel"><div class="panel-heading"><div><h2>Activité par matière</h2><p>Rappels réussis et tâches terminées</p></div></div><div id="progress-subjects"></div></section>
+        </div>
+        <section class="panel progress-activity-panel"><div class="panel-heading"><div><h2>Activité récente</h2><p>Sessions de concentration et rappels enregistrés</p></div><button class="quiet-button" data-route="flashcards">Réviser maintenant →</button></div><div id="progress-activity"></div></section>
+      </section>
+
+      <footer class="app-footer"><span>Révise · Tes progrès restent privés sur cet appareil.</span><button class="quiet-button" data-action="settings">Données et paramètres</button></footer>
+    </main>
+  </div>
+
+  <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title"><form id="dialog-form" method="dialog"><div class="dialog-heading"><div><p class="eyebrow" id="dialog-eyebrow"></p><h2 id="dialog-title"></h2></div><button class="icon-button dialog-close" type="button" data-action="close-dialog" aria-label="Fermer">×</button></div><div id="dialog-fields"></div><div class="dialog-actions" id="dialog-actions"></div></form></dialog>
+  <dialog class="search-dialog" id="search-dialog" aria-label="Recherche globale"><div class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Rechercher une tâche, matière, examen ou carte…" autocomplete="off" aria-label="Rechercher une tâche, matière, examen ou carte" /><button class="icon-button dialog-close" type="button" data-action="close-search" aria-label="Fermer">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">Échap pour fermer · Entrée pour ouvrir</p></dialog>
+  <input type="file" id="import-file" accept="application/json,.json" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/vendor/fsrs.umd.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
